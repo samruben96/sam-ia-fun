@@ -1,0 +1,21 @@
+# Render Blueprint for Docling Service
+# Deploy with: render blueprint sync
+
+services:
+  - type: web
+    name: docling-service
+    runtime: docker
+    region: oregon  # Same region as Supabase (us-west-2)
+    plan: standard  # 2GB RAM - minimum for Docling
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: OPENAI_API_KEY
+        sync: false  # Set manually in Render dashboard
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - docling-service/**
